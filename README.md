@@ -22,7 +22,7 @@ and `u32` vectors. For large n-dimensional arrays and factorizations, use
 nabi add spatial
 ```
 
-Needs Nabi 0.1.2 or later. Pure Nabi: every target works, wasm included.
+Needs Nabi 0.2 or later. Pure Nabi: every target works, wasm included.
 
 ## Usage
 
