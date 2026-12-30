@@ -105,19 +105,19 @@ Vec3::new(1.0, 2.0, 3.0)`); a typed argument does too (`Vec3::new(x, 0.0,
 
 ## What is in it
 
-| Item | Contents |
-|---|---|
-| `Vec2`, `Vec3`, `Vec4` | `+ - * /` with a vector or a scalar, `-`, `+=` and friends, `v[i]`; `dot`, `cross` (3D), `perp_dot` (2D), `length`, `normalize`, `try_normalize`, `normalize_or_zero`, `distance`, `lerp`, `midpoint`, `min`, `max`, `clamp`, `abs`, `floor`, `ceil`, `round`, `project_onto`, `reject_from`, `reflect`, `angle_between`, `approx_eq`, `map`; `xy`, `xz`, `yz`, `zyx`, `xyz`, `wzyx`, `extend`, ...; constants `ZERO`, `ONE`, `X`, `Y`, `Z`, `W` |
-| `DVec2..4`, `IVec2..4`, `UVec2..4` | the `f64`, `i32` and `u32` vectors (the integer ones without the float functions) |
-| `vec2`, `vec3`, `vec4`, `dvec3`, `ivec3`, `uvec3`, ... | constructors with a fixed element type: `vec3(1.0, 2.0, 3.0)` is a `Vec3` (`f32`) |
-| `Vec3A` | a `Vec3` padded to 16 bytes and aligned to 16, as std140 / std430 / WGSL lay out a `vec3` |
-| `Quat` | `from_axis_angle`, `from_rotation_x/y/z`, `from_euler` / `to_euler`, `from_mat3`, `from_rotation_arc`, `to_axis_angle`, `*` (compose, rotate a `Vec3`), `inverse`, `conjugate`, `normalize`, `slerp`, `nlerp`, `angle_between`, `approx_eq` |
-| `Mat2`, `Mat3`, `Mat4` | column-major: `from_cols`, `from_cols_array`, `to_cols_array`, `col`, `row`, `*` with a matrix, a vector or a scalar, `transpose`, `determinant`, `inverse`, `try_inverse`, `approx_eq`; rotations from axes, angles, quaternions and Euler angles; `Mat4::from_scale_rotation_translation` and back, `transform_point`, `transform_vector`, `project_point`, `look_at_rh/lh`, and the projections below; `Mat3::transform_point2` for 2D |
-| `Affine2`, `Affine3` | a matrix plus a translation: `transform_point`, `transform_vector`, `*`, `inverse`, to and from `Mat3` / `Mat4` |
-| `Transform` | translation, rotation and scale kept apart: `to_mat4`, `transform_point`, `forward`, `right`, `up`, `looking_at`, `*` (parent times child), `inverse`, `lerp` |
-| `Aabb`, `Ray`, `Plane`, `Sphere` | `contains`, `intersects`, `union`, `extend`, `closest_point`, `Aabb::transform`; `Ray::intersect_aabb`, `intersect_plane`, `intersect_sphere`; `Plane::from_points`, `distance`, `project` |
-| `EulerOrder` | `XYZ`, `XZY`, `YXZ`, `YZX`, `ZXY`, `ZYX` |
-| `Scalar`, `Real` | the component bounds: `f32`, `f64`, `i32`, `u32`; `Real` is the two floats |
+| Item                                                   | Contents                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Vec2`, `Vec3`, `Vec4`                                 | `+ - * /` with a vector or a scalar, `-`, `+=` and friends, `v[i]`; `dot`, `cross` (3D), `perp_dot` (2D), `length`, `normalize`, `try_normalize`, `normalize_or_zero`, `distance`, `lerp`, `midpoint`, `min`, `max`, `clamp`, `abs`, `floor`, `ceil`, `round`, `project_onto`, `reject_from`, `reflect`, `angle_between`, `approx_eq`, `map`; `xy`, `xz`, `yz`, `zyx`, `xyz`, `wzyx`, `extend`, ...; constants `ZERO`, `ONE`, `X`, `Y`, `Z`, `W` |
+| `DVec2..4`, `IVec2..4`, `UVec2..4`                     | the `f64`, `i32` and `u32` vectors (the integer ones without the float functions)                                                                                                                                                                                                                                                                                                                                                                |
+| `vec2`, `vec3`, `vec4`, `dvec3`, `ivec3`, `uvec3`, ... | constructors with a fixed element type: `vec3(1.0, 2.0, 3.0)` is a `Vec3` (`f32`)                                                                                                                                                                                                                                                                                                                                                                |
+| `Vec3A`                                                | a `Vec3` padded to 16 bytes and aligned to 16, as std140 / std430 / WGSL lay out a `vec3`                                                                                                                                                                                                                                                                                                                                                        |
+| `Quat`                                                 | `from_axis_angle`, `from_rotation_x/y/z`, `from_euler` / `to_euler`, `from_mat3`, `from_rotation_arc`, `to_axis_angle`, `*` (compose, rotate a `Vec3`), `inverse`, `conjugate`, `normalize`, `slerp`, `nlerp`, `angle_between`, `approx_eq`                                                                                                                                                                                                      |
+| `Mat2`, `Mat3`, `Mat4`                                 | column-major: `from_cols`, `from_cols_array`, `to_cols_array`, `col`, `row`, `*` with a matrix, a vector or a scalar, `transpose`, `determinant`, `inverse`, `try_inverse`, `approx_eq`; rotations from axes, angles, quaternions and Euler angles; `Mat4::from_scale_rotation_translation` and back, `transform_point`, `transform_vector`, `project_point`, `look_at_rh/lh`, and the projections below; `Mat3::transform_point2` for 2D        |
+| `Affine2`, `Affine3`                                   | a matrix plus a translation: `transform_point`, `transform_vector`, `*`, `inverse`, to and from `Mat3` / `Mat4`                                                                                                                                                                                                                                                                                                                                  |
+| `Transform`                                            | translation, rotation and scale kept apart: `to_mat4`, `transform_point`, `forward`, `right`, `up`, `looking_at`, `*` (parent times child), `inverse`, `lerp`                                                                                                                                                                                                                                                                                    |
+| `Aabb`, `Ray`, `Plane`, `Sphere`                       | `contains`, `intersects`, `union`, `extend`, `closest_point`, `Aabb::transform`; `Ray::intersect_aabb`, `intersect_plane`, `intersect_sphere`; `Plane::from_points`, `distance`, `project`                                                                                                                                                                                                                                                       |
+| `EulerOrder`                                           | `XYZ`, `XZY`, `YXZ`, `YZX`, `ZXY`, `ZYX`                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `Scalar`, `Real`                                       | the component bounds: `f32`, `f64`, `i32`, `u32`; `Real` is the two floats                                                                                                                                                                                                                                                                                                                                                                       |
 
 ### Conventions
 
@@ -137,10 +137,10 @@ Vec3::new(1.0, 2.0, 3.0)`); a typed argument does too (`Vec3::new(x, 0.0,
 Each projection comes in four forms, for the handedness of view space and
 the depth range of the API's clip space:
 
-| | depth `0..1` (Vulkan, Metal, Direct3D, WebGPU) | depth `-1..1` (OpenGL) |
-|---|---|---|
-| right-handed, camera looks down -z | `perspective_rh`, `orthographic_rh` | `perspective_rh_gl`, `orthographic_rh_gl` |
-| left-handed, camera looks down +z | `perspective_lh`, `orthographic_lh` | `perspective_lh_gl`, `orthographic_lh_gl` |
+|                                    | depth `0..1` (Vulkan, Metal, Direct3D, WebGPU) | depth `-1..1` (OpenGL)                    |
+| ---------------------------------- | ---------------------------------------------- | ----------------------------------------- |
+| right-handed, camera looks down -z | `perspective_rh`, `orthographic_rh`            | `perspective_rh_gl`, `orthographic_rh_gl` |
+| left-handed, camera looks down +z  | `perspective_lh`, `orthographic_lh`            | `perspective_lh_gl`, `orthographic_lh_gl` |
 
 Pair `look_at_rh` with an `_rh` projection and `look_at_lh` with an `_lh`
 one. Vulkan's clip space has +y down; flip `y_axis.y` of the projection
@@ -148,14 +148,14 @@ one. Vulkan's clip space has +y down; flip `y_axis.y` of the projection
 
 ### Layout
 
-| Type (`f32`) | Bytes | Align | Notes |
-|---|---|---|---|
-| `Vec2`, `Vec3`, `Vec4` | 8, 12, 16 | 4 | components in order, no padding |
-| `Vec3A` | 16 | 16 | a GPU `vec3` in a uniform or storage buffer |
-| `Quat` | 16 | 4 | `x, y, z, w` |
-| `Mat2`, `Mat3`, `Mat4` | 16, 36, 64 | 4 | column by column |
-| `Affine2`, `Affine3` | 24, 48 | 4 | matrix, then translation |
-| `Transform` | 40 | 4 | translation, rotation, scale |
+| Type (`f32`)           | Bytes      | Align | Notes                                       |
+| ---------------------- | ---------- | ----- | ------------------------------------------- |
+| `Vec2`, `Vec3`, `Vec4` | 8, 12, 16  | 4     | components in order, no padding             |
+| `Vec3A`                | 16         | 16    | a GPU `vec3` in a uniform or storage buffer |
+| `Quat`                 | 16         | 4     | `x, y, z, w`                                |
+| `Mat2`, `Mat3`, `Mat4` | 16, 36, 64 | 4     | column by column                            |
+| `Affine2`, `Affine3`   | 24, 48     | 4     | matrix, then translation                    |
+| `Transform`            | 40         | 4     | translation, rotation, scale                |
 
 The `f64` forms are twice the size; `DVec3A` is 32 bytes. A WGSL
 `mat3x3<f32>` pads each column to 16 bytes: upload `Mat4::from_mat3(m)`
@@ -185,12 +185,12 @@ component-wise operators stay scalar, because packing four fields into a
 vector register and reducing it back costs more than it saves. `nabi
 bench`, 4096 operations per iteration, `-O2`:
 
-| Operation | Apple M, SIMD | Apple M, scalar | x86_64, SIMD | x86_64, scalar |
-|---|---|---|---|---|
-| `Mat4 * Mat4`, `f32` | 108 us | 173 us | 332 us | 416 us |
-| `Mat4 * Mat4`, `f64` | 65 us | 113 us | 233 us | 353 us |
-| `Vec4` dot, `f32` (`Simd` + reduce vs `Vec4::dot`) | 17.9 us | 16.6 us | 68.7 us | 47.1 us |
-| `Vec4` dot, `f64` | 13.8 us | 3.5 us | 49.5 us | 11.1 us |
+| Operation                                          | Apple M, SIMD | Apple M, scalar | x86_64, SIMD | x86_64, scalar |
+| -------------------------------------------------- | ------------- | --------------- | ------------ | -------------- |
+| `Mat4 * Mat4`, `f32`                               | 108 us        | 173 us          | 332 us       | 416 us         |
+| `Mat4 * Mat4`, `f64`                               | 65 us         | 113 us          | 233 us       | 353 us         |
+| `Vec4` dot, `f32` (`Simd` + reduce vs `Vec4::dot`) | 17.9 us       | 16.6 us         | 68.7 us      | 47.1 us        |
+| `Vec4` dot, `f64`                                  | 13.8 us       | 3.5 us          | 49.5 us      | 11.1 us        |
 
 ## Docs
 
